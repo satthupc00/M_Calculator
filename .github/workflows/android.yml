@@ -73,7 +73,7 @@ jobs:
           echo "version=$VER" >> "$GITHUB_OUTPUT"
           cp android/app/build/outputs/apk/release/app-release.apk "M-Calc-v$VER.apk"
           node -e "
-            const w=require('./www/whatsnew.json');
+            const w=require('./release-notes.json');
             const g=(t,a)=>a&&a.length?'### '+t+'\n'+a.map(x=>'- '+x).join('\n')+'\n\n':'';
             require('fs').writeFileSync('release-notes.md', g('Mới',w.new)+g('Cải thiện',w.improved)+g('Sửa lỗi',w.fixed));
           "

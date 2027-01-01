@@ -336,7 +336,7 @@
 
   // bàn phím vật lý (bàn phím Bluetooth / test trên máy tính)
   document.addEventListener('keydown', e => {
-    if (!$('mSettings').hidden || !$('mWhatsNew').hidden || !$('mUpdate').hidden) { if (e.key === 'Escape') closeModals(); return; }
+    if (!$('mSettings').hidden || !$('mUpdate').hidden) { if (e.key === 'Escape') closeModals(); return; }
     const map = { '+': '+', '-': '−', '*': '×', '/': '÷', '^': '^', '%': '%', '!': '!', '.': '.', ',': '.', Enter: '=', '=': '=', Escape: 'C', '(': '()', ')': '()' };
     if (/^\d$/.test(e.key)) press(e.key);
     else if (map[e.key]) { e.preventDefault(); press(map[e.key]); }
@@ -378,21 +378,6 @@
   $('optVibrate').checked = vibrateOn;
   $('optVibrate').onchange = e => { vibrateOn = e.target.checked; store.set('vibrate', vibrateOn); };
 
-  /* ---------- What's new ---------- */
-  let whatsnew = null;
-  fetch('whatsnew.json').then(r => r.json()).then(j => { whatsnew = j; }).catch(() => {});
-  $('btnWhatsNew').onclick = () => {
-    const j = whatsnew || {};
-    const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-    const grp = (title, arr) => arr && arr.length ? `<div class="wn-group"><h4>${title}</h4><ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
-    const d = j.date ? new Date(j.date + 'T00:00:00').toLocaleDateString('vi-VN') : '';
-    $('wnBody').innerHTML = `<div class="wn-ver">v${esc(j.version || appVersion)}${d ? ' · ' + d : ''}</div>` +
-      grp('Mới', j.new) + grp('Cải thiện', j.improved) + grp('Sửa lỗi', j.fixed) +
-      (pending ? `<p class="upd-status ok">Có bản mới v${esc(pending.ver)} <button class="btn" id="wnUpd" type="button">Cập nhật</button></p>` : '');
-    const u = $('wnUpd'); if (u) u.onclick = () => { closeModals(); setTimeout(showUpdate, 220); };
-    openModal('mWhatsNew');
-  };
-
   /* ---------- tự cập nhật qua GitHub Releases ---------- */
   let appVersion = window.APP_VERSION || '0.0.0';
   let pending = null, checking = false;
@@ -420,7 +405,7 @@
       const ver = String(j.tag_name || '').replace(/^v/i, '');
       const asset = (j.assets || []).find(a => /\.apk$/i.test(a.name));
       if (ver && asset && cmp(ver, appVersion) > 0) {
-        pending = { ver, notes: j.body || '', url: asset.browser_download_url };
+        pending = { ver, url: asset.browser_download_url };
         setUpdState('has', 'Có bản mới v' + ver, 'ok');
         if (manual) showUpdate(); else toast('Có bản mới v' + ver, 'Xem', showUpdate);
       } else {
@@ -432,18 +417,10 @@
       if (manual) toast('Không kiểm tra được cập nhật. Kiểm tra mạng rồi thử lại');
     } finally { checking = false; }
   }
-  function mdToHtml(md) {
-    const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-    return md.split(/\r?\n/).map(l => {
-      if (/^#+\s/.test(l)) return `<b>${esc(l.replace(/^#+\s/, ''))}</b><br>`;
-      if (/^[-*]\s/.test(l)) return '• ' + esc(l.slice(2)) + '<br>';
-      return l.trim() ? esc(l) + '<br>' : '';
-    }).join('').replace(/\*\*(.+?)\*\*/g, '$1');
-  }
   function showUpdate() {
     if (!pending) return;
     $('updTitle').textContent = 'Có bản mới v' + pending.ver;
-    $('updNotes').innerHTML = mdToHtml(pending.notes) || 'Bản cập nhật mới cho M Calc.';
+    $('updNotes').innerHTML = 'Bản cập nhật mới cho M Calc.';
     $('updProgress').hidden = true; $('btnInstall').disabled = false; $('btnInstall').textContent = 'Cập nhật ngay';
     openModal('mUpdate');
   }
@@ -482,7 +459,6 @@
     render();
     requestAnimationFrame(placeSheet);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-    setTimeout(() => checkUpdate(false), 1200);
   }
   init();
 })();

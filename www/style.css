@@ -173,10 +173,6 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .toggle input:checked{background:var(--red)}
 .toggle input:checked::after{transform:translateX(18px)}
 .foot-credit{text-align:right;font-size:11px;color:#6B707A;margin-top:18px}
-.wn-ver{color:var(--muted);font-size:13px;margin:2px 0 10px}
-.wn-group{margin-top:12px}
-.wn-group h4{margin:0 0 6px;font-size:13px;color:var(--red);text-transform:uppercase;letter-spacing:.5px}
-.wn-group ul{margin:0;padding-left:20px;line-height:1.6;font-size:14.5px}
 .upd-notes{font-size:14px;line-height:1.6;color:var(--text)}
 .progress{height:6px;border-radius:3px;background:#474C55;overflow:hidden;margin-top:14px}
 .progress i{display:block;height:100%;width:0;background:var(--green);transition:width .2s}

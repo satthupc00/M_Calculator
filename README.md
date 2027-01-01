@@ -12,7 +12,7 @@ Tải file `M-Calc-vX.Y.Z.apk` ở mục **Releases** rồi mở trên điện t
 
 ## Phát hành bản mới
 1. Tăng `version` trong `package.json`.
-2. Cập nhật `www/whatsnew.json` cho đúng bản đó.
+2. Cập nhật `release-notes.json` cho đúng bản đó.
 3. Push lên GitHub → GitHub Actions tự build APK và tạo Release.
 
 Chữ ký app nằm trong GitHub Secrets `MCALC_KEYSTORE_B64` và `MCALC_KS_PASS` (không lưu trong repo).
